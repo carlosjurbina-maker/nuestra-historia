@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra Historia ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=100")
+    no-repeat center/cover;
+
+    font-family: Arial, sans-serif;
+}
+
+/* Oscurecer fondo */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+}
+
+/* TITULO */
+.titulo{
+    position:absolute;
+    top:30px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:42px;
+    z-index:2;
+    text-shadow:0 0 20px hotpink;
+}
+
+/* GALERIA */
+.galeria{
+    position:relative;
+    width:90vw;
+    height:85vh;
+}
+
+/* FOTOS */
+.foto{
+    position:absolute;
+    width:170px;
+    height:170px;
+    background:white;
+    padding:8px;
+    border-radius:12px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.8);
+    cursor:pointer;
+    transition: transform 0.3s;
+}
+
+.foto:hover{
+    transform: scale(1.12);
+    z-index:5;
+}
+
+.foto img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+/* POSICIONES */
+
+.f1 {top:5%; left:8%; transform:rotate(-12deg);}
+.f2 {top:12%; left:28%; transform:rotate(10deg);}
+.f3 {top:8%; left:55%; transform:rotate(-8deg);}
+.f4 {top:18%; left:75%; transform:rotate(7deg);}
+
+.f5 {top:35%; left:5%; transform:rotate(9deg);}
+.f6 {top:40%; left:25%; transform:rotate(-6deg);}
+.f7 {top:38%; left:48%; transform:rotate(12deg);}
+.f8 {top:42%; left:70%; transform:rotate(-9deg);}
+
+.f9 {top:65%; left:12%; transform:rotate(-7deg);}
+.f10{top:68%; left:35%; transform:rotate(8deg);}
+.f11{top:70%; left:55%; transform:rotate(-11deg);}
+.f12{top:62%; left:78%; transform:rotate(6deg);}
+
+.f13{top:52%; left:18%; transform:rotate(-14deg);}
+.f14{top:55%; left:60%; transform:rotate(11deg);}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.modal img{
+    max-width:90vw;
+    max-height:90vh;
+    border-radius:20px;
+    border:8px solid #ff6fa5;
+    box-shadow:0 0 40px hotpink;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="titulo">Nuestra historia, nuestro paraíso ❤️</h1>
+
+<!-- 🎵 AUDIO LOCAL CON AUTOPLAY -->
+<audio id="musica" src="AUDIO.mp3" autoplay loop></audio>
+
+<div class="galeria">
+
+<div class="foto f1"><img src="imagen 1.jpg"></div>
+<div class="foto f2"><img src="imagen 2.jpg"></div>
+<div class="foto f3"><img src="imagen 3.jpg"></div>
+<div class="foto f4"><img src="imagen 4.jpg"></div>
+
+<div class="foto f5"><img src="imagen 5.jpg"></div>
+<div class="foto f6"><img src="imagen 6.jpg"></div>
+<div class="foto f7"><img src="imagen 7.jpg"></div>
+<div class="foto f8"><img src="imagen 8.jpg"></div>
+
+<div class="foto f9"><img src="imagen 9.jpg"></div>
+<div class="foto f10"><img src="imagen 10.jpg"></div>
+<div class="foto f11"><img src="imagen 11.jpg"></div>
+<div class="foto f12"><img src="imagen 12.jpg"></div>
+
+<div class="foto f13"><img src="imagen 13.jpg"></div>
+<div class="foto f14"><img src="imagen 14.jpg"></div>
+
+</div>
+
+<div class="modal" id="modal">
+<img id="imgGrande">
+</div>
+
+<script>
+
+/* 🔍 Ampliar imagen */
+const fotos = document.querySelectorAll(".foto img");
+const modal = document.getElementById("modal");
+const imgGrande = document.getElementById("imgGrande");
+
+fotos.forEach(f => {
+    f.onclick = () => {
+        imgGrande.src = f.src;
+        modal.style.display = "flex";
+    }
+});
+
+modal.onclick = () => modal.style.display = "none";
+
+/* 🔊 AUTOPLAY FALLBACK */
+const musica = document.getElementById("musica");
+// Algunos navegadores bloquean autoplay con sonido. Intentamos reproducir al cargar.
+window.addEventListener('load', () => {
+    musica.play().catch(() => {
+        console.log("Autoplay bloqueado, requiere interacción del usuario");
+    });
+});
+
+</script>
+
+</body>
+</html>
